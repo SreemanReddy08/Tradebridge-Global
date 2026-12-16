@@ -17,3 +17,8 @@ test-results
 playwright-report
 *.tsbuildinfo
 next-env.d.ts
+
+# compiled output must never land in src
+packages/*/src/**/*.js
+packages/*/src/**/*.d.ts
+packages/*/src/**/*.js.map
