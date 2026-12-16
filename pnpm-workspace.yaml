@@ -11,3 +11,7 @@ onlyBuiltDependencies:
   - msgpackr-extract
   - "@node-rs/argon2"
   - unrs-resolver
+
+overrides:
+  # GHSA-7589-6fvf-x4pw (ReDoS) in effect <=3.22.0, pulled in by the prisma CLI. Remove once prisma ships a fixed range.
+  effect: ^3.22.1

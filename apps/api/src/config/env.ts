@@ -35,8 +35,21 @@ const schema = z.object({
 
 export type Env = z.infer<typeof schema>;
 
+/**
+ * In AWS the RDS-managed secret (JSON {username,password}) is injected as DATABASE_SECRET and
+ * the RDS Proxy endpoint as DATABASE_HOST; build a TLS connection string from them so the
+ * password never appears in task definitions or Terraform state.
+ */
+function resolveDatabaseUrl(source: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
+  if (source.DATABASE_URL || !source.DATABASE_SECRET || !source.DATABASE_HOST) return source;
+  const secret = JSON.parse(source.DATABASE_SECRET) as { username: string; password: string };
+  const db = source.DATABASE_NAME ?? 'tradebridge';
+  const url = `postgresql://${encodeURIComponent(secret.username)}:${encodeURIComponent(secret.password)}@${source.DATABASE_HOST}:5432/${db}?sslmode=require`;
+  return { ...source, DATABASE_URL: url };
+}
+
 export function loadEnv(source: NodeJS.ProcessEnv = process.env): Env {
-  const parsed = schema.safeParse(source);
+  const parsed = schema.safeParse(resolveDatabaseUrl(source));
   if (!parsed.success) {
     const issues = parsed.error.issues.map((i) => `  ${i.path.join('.')}: ${i.message}`).join('\n');
     throw new Error(`Invalid environment configuration:\n${issues}`);
