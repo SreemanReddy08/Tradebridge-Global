@@ -100,7 +100,7 @@ jobs:
         with: { languages: javascript-typescript, queries: security-extended }
       - uses: github/codeql-action/analyze@v3
       - name: Container and IaC misconfiguration scan
-        uses: aquasecurity/trivy-action@0.33.1
+        uses: aquasecurity/trivy-action@v0.36.0
         with: { scan-type: config, scan-ref: infrastructure, exit-code: "1", severity: "HIGH,CRITICAL" }
 
   terraform:
