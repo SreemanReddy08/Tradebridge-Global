@@ -1,5 +1,9 @@
 import 'dotenv/config';
-import { defineConfig, env } from 'prisma/config';
+import { defineConfig } from 'prisma/config';
+
+// DATABASE_URL is only needed by commands that talk to the database (migrate, seed,
+// studio). `prisma generate` must work without it, e.g. inside Docker image builds.
+const url = process.env.DATABASE_URL;
 
 export default defineConfig({
   schema: 'prisma/schema.prisma',
@@ -7,7 +11,5 @@ export default defineConfig({
     path: 'prisma/migrations',
     seed: 'tsx prisma/seed.ts',
   },
-  datasource: {
-    url: env('DATABASE_URL'),
-  },
+  ...(url ? { datasource: { url } } : {}),
 });

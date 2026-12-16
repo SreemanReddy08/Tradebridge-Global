@@ -198,6 +198,9 @@ resource "aws_appautoscaling_policy" "cpu" {
 }
 
 # ── Application Load Balancer ──
+# Internet-facing by design: it is the CloudFront origin. Its security group only
+# admits the CloudFront origin-facing prefix list on 443, and WAF sits in front.
+#trivy:ignore:AVD-AWS-0053
 resource "aws_lb" "this" {
   name                       = var.name
   load_balancer_type         = "application"

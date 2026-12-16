@@ -132,9 +132,30 @@ resource "aws_security_group" "tasks" {
     security_groups = [aws_security_group.alb.id]
   }
   egress {
+    description = "Postgres, Redis and service-to-service traffic inside the VPC"
     from_port   = 0
     to_port     = 0
     protocol    = "-1"
+    cidr_blocks = [var.vpc_cidr]
+  }
+  # Outbound HTTPS via NAT is required for AWS APIs without VPC endpoints and for
+  # external providers (payments, registries). Restricting by destination is done
+  # at the application layer (allow-listed egress client) and with VPC endpoints.
+  #trivy:ignore:AVD-AWS-0104
+  egress {
+    description = "HTTPS to AWS APIs and external providers"
+    from_port   = 443
+    to_port     = 443
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+  # SES SMTP submission (STARTTLS) for transactional email.
+  #trivy:ignore:AVD-AWS-0104
+  egress {
+    description = "SMTP submission to Amazon SES"
+    from_port   = 587
+    to_port     = 587
+    protocol    = "tcp"
     cidr_blocks = ["0.0.0.0/0"]
   }
   tags = local.tags
