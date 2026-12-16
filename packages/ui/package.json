@@ -9,7 +9,9 @@
     "./lib/*": "./src/lib/*.ts",
     "./components/*": "./src/components/*.tsx"
   },
-  "scripts": { "typecheck": "tsc --noEmit" },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
   "dependencies": {
     "class-variance-authority": "0.7.1",
     "clsx": "^2.1.1",
@@ -17,9 +19,13 @@
     "@gsap/react": "2.1.2",
     "lucide-react": "1.93.0",
     "radix-ui": "1.9.0",
-    "tailwind-merge": "3.7.3"
+    "tailwind-merge": "3.7.3",
+    "@tradebridge/types": "workspace:*"
   },
-  "peerDependencies": { "react": "^19.0.0", "react-dom": "^19.0.0" },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
   "devDependencies": {
     "@tradebridge/config": "workspace:*",
     "@types/react": "19.3.4",

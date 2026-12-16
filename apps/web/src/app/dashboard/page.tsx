@@ -35,6 +35,14 @@ export default function OverviewPage() {
     queryFn: () => api<AuditLogView[]>(`/organizations/${org!.id}/audit-logs?limit=100`),
   });
   if (!org) return <p>No organisation found.</p>;
+  if (org.status !== 'ACTIVE') {
+    return (
+      <div data-enter role="alert" className="rounded-[var(--radius-xl)] border border-[var(--color-danger-500)]/30 bg-[var(--color-danger-500)]/5 p-8">
+        <h1 className="text-xl font-semibold">{org.displayName} is suspended</h1>
+        <p className="mt-2 text-muted-foreground">Access to this organisation&apos;s workspace is paused while TradeBridge reviews it. Contact support to appeal.</p>
+      </div>
+    );
+  }
   const v = VERIFICATION_LABEL[org.verificationStatus] ?? VERIFICATION_LABEL.UNVERIFIED!;
 
   return (

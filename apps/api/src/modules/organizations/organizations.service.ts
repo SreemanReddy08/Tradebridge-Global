@@ -45,6 +45,7 @@ export class OrganizationsService {
       capabilities: o.capabilities,
       businessTypes: o.businessTypes,
       verificationStatus: o.verificationStatus,
+      status: o.status,
       role: { key: role.key, name: role.name },
       permissions: role.permissions.map((p) => p.permission.key),
     }));

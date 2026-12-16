@@ -50,6 +50,7 @@ export interface OrganizationSummary {
   capabilities: OrganizationCapability[];
   businessTypes: BusinessType[];
   verificationStatus: VerificationStatus;
+  status: 'ACTIVE' | 'SUSPENDED' | 'CLOSED';
   role: { key: string; name: string };
   permissions: string[];
 }
