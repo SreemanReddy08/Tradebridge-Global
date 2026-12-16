@@ -1,0 +1,172 @@
+/*
+ * TradeBridge design tokens (Tailwind v4, CSS-first).
+ * Palette: off-white, graphite and deep navy with a restrained blue accent.
+ * Import AFTER `@import "tailwindcss";` in each app's globals.css.
+ */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace;
+
+  /* Neutral scale (warm-cool graphite) */
+  --color-paper: #fafaf8;
+  --color-graphite-50: #f4f5f6;
+  --color-graphite-100: #e8eaed;
+  --color-graphite-200: #d3d7dc;
+  --color-graphite-300: #b1b7bf;
+  --color-graphite-400: #8a929c;
+  --color-graphite-500: #6b737e;
+  --color-graphite-600: #545b65;
+  --color-graphite-700: #3f454d;
+  --color-graphite-800: #2a2e34;
+  --color-graphite-900: #1a1d21;
+  --color-graphite-950: #0f1114;
+
+  /* Deep navy (brand surface) */
+  --color-navy-700: #16305c;
+  --color-navy-800: #0f2347;
+  --color-navy-900: #0a1833;
+  --color-navy-950: #060f22;
+
+  /* Restrained accent blue */
+  --color-accent-50: #eef4ff;
+  --color-accent-100: #dbe6ff;
+  --color-accent-300: #93b4ff;
+  --color-accent-400: #5f8dff;
+  --color-accent-500: #3b6cf6;
+  --color-accent-600: #2a55db;
+  --color-accent-700: #2243ad;
+
+  /* Status (used sparingly) */
+  --color-success-500: #1f9d63;
+  --color-warning-500: #c98a12;
+  --color-warning-700: #8a5a00;
+  --color-danger-500: #c0362f;
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.75rem;
+
+  --shadow-soft: 0 1px 2px rgb(15 17 20 / 0.04), 0 4px 16px -4px rgb(15 17 20 / 0.08);
+  --shadow-lift: 0 2px 4px rgb(15 17 20 / 0.04), 0 18px 40px -12px rgb(15 17 20 / 0.18);
+  --shadow-ring: 0 0 0 1px rgb(15 17 20 / 0.06);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --text-display: clamp(2.6rem, 1.5rem + 3.6vw, 4.75rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.035em;
+}
+
+/* Semantic tokens: components use these, never raw palette values. */
+:root {
+  --background: var(--color-paper);
+  --foreground: var(--color-graphite-900);
+  --muted: var(--color-graphite-50);
+  --muted-foreground: var(--color-graphite-600);
+  --card: #ffffff;
+  --border: rgb(15 17 20 / 0.08);
+  --input: rgb(15 17 20 / 0.12);
+  --primary: var(--color-graphite-950);
+  --primary-foreground: #ffffff;
+  --accent: var(--color-accent-600);
+  --accent-foreground: #ffffff;
+  --ring: var(--color-accent-500);
+  --warning-text: var(--color-warning-700);
+  --glass: rgb(255 255 255 / 0.72);
+  color-scheme: light;
+}
+
+.dark {
+  --background: var(--color-navy-950);
+  --foreground: #eef1f5;
+  --muted: rgb(255 255 255 / 0.04);
+  --muted-foreground: var(--color-graphite-300);
+  --card: rgb(255 255 255 / 0.03);
+  --border: rgb(255 255 255 / 0.09);
+  --input: rgb(255 255 255 / 0.14);
+  --primary: #ffffff;
+  --primary-foreground: var(--color-graphite-950);
+  --accent: var(--color-accent-400);
+  --accent-foreground: var(--color-navy-950);
+  --ring: var(--color-accent-400);
+  --glass: rgb(6 15 34 / 0.72);
+  --warning-text: var(--color-warning-500);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-card: var(--card);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-ring: var(--ring);
+  --color-glass: var(--glass);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: 'cv11', 'ss01', 'ss03';
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+}
+
+@utility skeleton {
+  background: linear-gradient(90deg, var(--muted) 25%, rgb(127 127 127 / 0.08) 37%, var(--muted) 63%);
+  background-size: 400% 100%;
+  animation: tb-shimmer 1.4s ease infinite;
+  border-radius: var(--radius-md);
+}
+
+@keyframes tb-shimmer {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
+}
+
+@keyframes tb-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes tb-pop-in { from { opacity: 0; transform: translate(-50%, -48%) scale(0.97); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+@keyframes tb-expand { from { height: 0; opacity: 0; } to { height: var(--radix-accordion-content-height); opacity: 1; } }
+@keyframes tb-collapse { from { height: var(--radix-accordion-content-height); opacity: 1; } to { height: 0; opacity: 0; } }

@@ -13,3 +13,7 @@ playwright-report
 infrastructure/terraform/**/.terraform
 *.tfstate*
 .DS_Store
+test-results
+playwright-report
+*.tsbuildinfo
+next-env.d.ts

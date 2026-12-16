@@ -164,9 +164,9 @@ async function main() {
             organizationId: org.id, categoryId: cat.id, slug: p.slug, name: p.name, hsCode: p.hs, moq: p.moq, moqUnit: 'pieces',
             description: 'Demonstration listing for local development. Specifications and prices are illustrative only.',
             priceMinMinor: p.min, priceMaxMinor: p.max, currencyCode: 'USD', leadTimeDaysMin: 30, leadTimeDaysMax: 45,
-            originRegion: 'Telangana', originCity: 'Hyderabad', status: 'DRAFT', eligibleCountries: ['US', 'GB'],
+            originRegion: 'Telangana', originCity: 'Hyderabad', status: 'PUBLISHED', publishedAt: new Date(), eligibleCountries: ['US', 'GB'],
           },
-          update: {},
+          update: { status: 'PUBLISHED' },
         });
       }
     } else {

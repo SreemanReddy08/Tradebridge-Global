@@ -1,5 +1,5 @@
 {
   "extends": "@tradebridge/config/tsconfig.node.json",
-  "compilerOptions": { "types": ["node"], "rootDir": "${configDir}", "noEmit": true },
+  "compilerOptions": { "types": ["node"], "rootDir": "${configDir}", "noEmit": true, "declaration": false },
   "include": ["src", "test", "vitest.config.ts"]
 }

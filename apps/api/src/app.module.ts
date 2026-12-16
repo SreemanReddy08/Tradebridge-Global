@@ -13,6 +13,7 @@ import { RedisThrottlerStorage } from './infra/throttler-redis.storage.js';
 import { AdminModule } from './modules/admin/admin.module.js';
 import { AuditModule } from './modules/audit/audit.module.js';
 import { AuthModule } from './modules/auth/auth.module.js';
+import { CatalogModule } from './modules/catalog/catalog.module.js';
 import { HealthModule } from './modules/health/health.module.js';
 import { NotificationsModule } from './modules/notifications/notifications.module.js';
 import { OrganizationsModule } from './modules/organizations/organizations.module.js';
@@ -37,6 +38,7 @@ export class AppModule {
         AuthModule,
         OrganizationsModule,
         AdminModule,
+        CatalogModule,
         HealthModule,
       ],
       providers: [

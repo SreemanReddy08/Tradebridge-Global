@@ -1,0 +1,27 @@
+{
+  "nav": { "marketplace": "Marketplace", "howItWorks": "How it works", "verification": "Verification", "pricing": "Plans", "faq": "FAQ", "signIn": "Sign in", "getStarted": "Get started" },
+  "hero": {
+    "eyebrow": "India-to-world B2B trade platform",
+    "title1": "Connecting Indian businesses",
+    "title2": "to global opportunities.",
+    "subtitle": "Discover verified Indian manufacturers and exporters, request quotations and negotiate securely, all in one trusted workspace built for international procurement.",
+    "searchPlaceholder": "Search products, suppliers or HS codes",
+    "search": "Search",
+    "ctaBuyer": "I'm sourcing from India",
+    "ctaSeller": "I'm an Indian supplier"
+  },
+  "sections": {
+    "routesTitle": "One platform, many corridors.",
+    "routesBody": "Built first for the India–USA corridor and architected for Europe, the Middle East, Africa and Oceania.",
+    "featuredTitle": "Featured manufacturers",
+    "categoriesTitle": "Industries on TradeBridge",
+    "howTitle": "From discovery to purchase order",
+    "verificationTitle": "Verification you can read, not just a badge",
+    "opportunitiesTitle": "Trade opportunities, stated precisely",
+    "advantagesTitle": "Built for trust at every step",
+    "pricingTitle": "Plans for every size of business",
+    "faqTitle": "Frequently asked questions"
+  },
+  "footer": { "tagline": "Connecting Indian Businesses to Global Opportunities.", "rights": "All rights reserved." },
+  "language": "Language"
+}
