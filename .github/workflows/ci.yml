@@ -42,8 +42,9 @@ jobs:
       - uses: actions/setup-node@v5
         with: { node-version: 22, cache: pnpm }
       - run: pnpm install --frozen-lockfile
-      - run: pnpm db:deploy && pnpm db:seed
+      # build first: the seed imports compiled workspace packages (@tradebridge/security)
       - run: pnpm build
+      - run: pnpm db:deploy && pnpm db:seed
       - run: pnpm typecheck
       - run: pnpm test
 
@@ -69,8 +70,9 @@ jobs:
       - uses: actions/setup-node@v5
         with: { node-version: 22, cache: pnpm }
       - run: pnpm install --frozen-lockfile
-      - run: pnpm db:deploy && pnpm db:seed
+      # build first: the seed imports compiled workspace packages (@tradebridge/security)
       - run: pnpm build
+      - run: pnpm db:deploy && pnpm db:seed
       - run: pnpm --filter @tradebridge/e2e exec playwright install --with-deps chromium
       - run: pnpm test:e2e
         env: { E2E_START_SERVERS: "1" }
@@ -100,7 +102,7 @@ jobs:
         with: { languages: javascript-typescript, queries: security-extended }
       - uses: github/codeql-action/analyze@v3
       - name: Container and IaC misconfiguration scan
-        uses: aquasecurity/trivy-action@0.33.1
+        uses: aquasecurity/trivy-action@v0.36.0
         with: { scan-type: config, scan-ref: infrastructure, exit-code: "1", severity: "HIGH,CRITICAL" }
 
   terraform:

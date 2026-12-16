@@ -1,11 +1,61 @@
 {
   "$schema": "https://turbo.build/schema.json",
-  "globalEnv": ["NODE_ENV"],
+  "globalEnv": [
+    "NODE_ENV"
+  ],
   "tasks": {
-    "build": { "dependsOn": ["^build", "db:generate"], "outputs": ["dist/**", ".next/**", "!.next/cache/**"] },
-    "db:generate": { "cache": false },
-    "typecheck": { "dependsOn": ["^build", "db:generate"] },
-    "test": { "dependsOn": ["^build", "db:generate"], "env": ["DATABASE_URL", "REDIS_URL"] },
-    "dev": { "cache": false, "persistent": true }
-  }
+    "build": {
+      "dependsOn": [
+        "^build",
+        "db:generate"
+      ],
+      "outputs": [
+        "dist/**",
+        ".next/**",
+        "!.next/cache/**"
+      ]
+    },
+    "db:generate": {
+      "cache": false
+    },
+    "typecheck": {
+      "dependsOn": [
+        "^build",
+        "db:generate"
+      ]
+    },
+    "test": {
+      "dependsOn": [
+        "^build",
+        "db:generate"
+      ],
+      "env": [
+        "DATABASE_URL",
+        "REDIS_URL"
+      ]
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true
+    }
+  },
+  "globalPassThroughEnv": [
+    "DATABASE_URL",
+    "TEST_DATABASE_URL",
+    "REDIS_URL",
+    "JWT_ACCESS_SECRET",
+    "MFA_ENCRYPTION_KEY",
+    "SEED_DEMO_PASSWORD",
+    "SMTP_URL",
+    "EMAIL_FROM",
+    "API_INTERNAL_URL",
+    "CORS_ORIGINS",
+    "WEB_APP_URL",
+    "COOKIE_SECURE",
+    "SWAGGER_ENABLED",
+    "AUTH_THROTTLE_LIMIT_PER_MINUTE",
+    "E2E_START_SERVERS",
+    "PW_CHANNEL",
+    "CI"
+  ]
 }
