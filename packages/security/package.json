@@ -1,0 +1,25 @@
+{
+  "name": "@tradebridge/security",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Permission catalog (browser-safe) and server-only crypto helpers (./server).",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./server": { "types": "./dist/server/index.d.ts", "node": "./dist/server/index.js", "default": "./dist/server/browser-guard.js" }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@node-rs/argon2": "2.2.2"
+  },
+  "devDependencies": {
+    "@tradebridge/config": "workspace:*",
+    "@types/node": "^24.0.0",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}

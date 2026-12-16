@@ -1,0 +1,11 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "globalEnv": ["NODE_ENV"],
+  "tasks": {
+    "build": { "dependsOn": ["^build", "db:generate"], "outputs": ["dist/**", ".next/**", "!.next/cache/**"] },
+    "db:generate": { "cache": false },
+    "typecheck": { "dependsOn": ["^build", "db:generate"] },
+    "test": { "dependsOn": ["^build", "db:generate"], "env": ["DATABASE_URL", "REDIS_URL"] },
+    "dev": { "cache": false, "persistent": true }
+  }
+}

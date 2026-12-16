@@ -1,0 +1,6 @@
+{
+  "extends": "@tradebridge/config/tsconfig.node.json",
+  "compilerOptions": { "types": ["node"], "declaration": false },
+  "include": ["src"],
+  "exclude": ["src/**/*.test.ts"]
+}

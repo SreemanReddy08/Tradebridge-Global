@@ -1,0 +1,34 @@
+{
+  "name": "@tradebridge/database",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Prisma schema, migrations, seed and the server-only database client.",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "node": "./dist/index.js", "default": "./dist/browser-guard.js" }
+  },
+  "scripts": {
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev",
+    "db:deploy": "prisma migrate deploy",
+    "db:seed": "prisma db seed",
+    "db:reset": "prisma migrate reset --force",
+    "build": "prisma generate && tsc -p tsconfig.json",
+    "typecheck": "prisma generate && tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "@tradebridge/security": "workspace:*",
+    "pg": "^8.16.0"
+  },
+  "devDependencies": {
+    "@tradebridge/config": "workspace:*",
+    "@types/node": "^24.0.0",
+    "@types/pg": "^8.15.0",
+    "dotenv": "^17.2.0",
+    "prisma": "7.10.1",
+    "tsx": "^4.20.0",
+    "typescript": "6.0.3"
+  }
+}
