@@ -15,9 +15,9 @@ Legend: ✅ done and tested · 🟡 written but not executed/verified in the bui
 - ✅ Landing page with all required sections and GSAP motion, reduced-motion support
 - ✅ Dashboard (overview, team, activity, security) and admin console (overview, organisations with suspend/reinstate, audit)
 - ✅ Docker Compose for Postgres, Redis, Mailpit (+ app profile)
-- 🟡 Dockerfiles for api / worker / web / admin (written, images not built here)
-- 🟡 Terraform reference module + dev/staging/prod envs (`terraform fmt` passes; `init/validate` blocked by sandbox network; nothing applied)
-- 🟡 GitHub Actions CI (verify, e2e, security scanning, terraform validate, image builds) — runs once pushed
+- ✅ Dockerfiles for api / worker / web / admin (images build in CI)
+- ✅ Terraform reference module + dev/staging/prod envs (`fmt`, `validate` and Trivy pass in CI; nothing applied)
+- ✅ GitHub Actions CI (verify, e2e, security scanning, terraform validate, image builds) — green
 - 🟡 k6 load script (not executed here)
 
 ## Phase 2 — Marketplace & verification

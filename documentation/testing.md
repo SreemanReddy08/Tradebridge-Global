@@ -23,8 +23,10 @@ All suites run against real PostgreSQL 17 and Redis (no mocks for data stores).
 * Playwright: 19 passed, 1 skipped (Hindi switch is desktop-only by design).
 * axe: 0 violations on `/`, `/register`, `/login`, `/search`.
 
-## Not executed here (honest gaps)
-* `terraform init/validate` — the registry is blocked from the sandbox; CI runs it.
-* Docker image builds — not run here; CI builds them.
-* k6 at reference load — k6 not installable in the sandbox. A short autocannon burst confirmed the rate limiter holds (429s, p99 11 ms) but is **not** a latency benchmark.
+## GitHub Actions (first green run, 2026-12-16)
+All CI jobs pass: typecheck + unit + integration, Playwright E2E, security scanning (pnpm audit, gitleaks, CodeQL, Trivy config), Terraform validate for dev/staging/prod, and Docker image builds for api, worker, web and admin.
+Trivy has two documented exceptions: the internet-facing ALB (CloudFront-only ingress) and HTTPS/SMTP egress from tasks.
+
+## Still not executed
+* k6 at reference load. A short autocannon burst confirmed the rate limiter holds (429s, p99 11 ms) but is **not** a latency benchmark.
 * Figma and Context7 were not connected in this session.
