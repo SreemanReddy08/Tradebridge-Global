@@ -94,7 +94,7 @@ jobs:
       - name: Dependency vulnerabilities (fail on high/critical)
         run: pnpm audit --audit-level=high
       - name: Secret scanning
-        uses: gitleaks/gitleaks-action@v2
+        uses: gitleaks/gitleaks-action@v3
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
       - uses: github/codeql-action/init@v3
         with: { languages: javascript-typescript, queries: security-extended }
