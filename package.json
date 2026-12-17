@@ -12,7 +12,7 @@
     "db:generate": "pnpm --filter @tradebridge/database db:generate",
     "db:migrate": "pnpm --filter @tradebridge/database db:migrate",
     "db:deploy": "pnpm --filter @tradebridge/database db:deploy",
-    "db:seed": "pnpm --filter @tradebridge/database db:seed",
+    "db:seed": "turbo run build --filter=@tradebridge/database... --output-logs=errors-only && pnpm --filter @tradebridge/database db:seed",
     "infra:up": "docker compose -f infrastructure/docker/docker-compose.yml up -d postgres redis mailpit",
     "infra:down": "docker compose -f infrastructure/docker/docker-compose.yml down",
     "audit:deps": "pnpm audit --audit-level=high"

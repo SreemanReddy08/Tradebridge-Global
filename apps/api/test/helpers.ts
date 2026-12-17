@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import { config } from 'dotenv';
 import type { NestExpressApplication } from '@nestjs/platform-express';
 import { NestFactory } from '@nestjs/core';
@@ -8,7 +9,7 @@ import { configureApp } from '../src/app.factory.js';
 import { loadEnv, type Env } from '../src/config/env.js';
 import { NotificationQueue, type EmailJob } from '../src/modules/notifications/notification-queue.js';
 
-config({ path: new URL('../../../.env', import.meta.url).pathname });
+config({ path: fileURLToPath(new URL('../../../.env', import.meta.url)) });
 process.env.AUTH_THROTTLE_LIMIT_PER_MINUTE = '1000';
 
 export class CapturingQueue extends NotificationQueue {

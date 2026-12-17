@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import type { NextConfig } from 'next';
 
 const api = process.env.API_INTERNAL_URL ?? 'http://localhost:4000';
@@ -20,7 +21,7 @@ const config: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   transpilePackages: ['@tradebridge/ui'],
-  outputFileTracingRoot: new URL('../../', import.meta.url).pathname,
+  outputFileTracingRoot: fileURLToPath(new URL('../../', import.meta.url)),
   // The browser only ever talks to its own origin; /api is proxied to the API service so
   // session cookies stay first-party and no API origin or secret is exposed to the client.
   async rewrites() {

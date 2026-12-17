@@ -30,16 +30,15 @@ documentation/
 ```
 
 ## Local setup
-Requirements: Node ≥ 22.12, pnpm 10, Docker.
+Requirements: Node ≥ 22.12, pnpm 10, Docker (Docker Desktop on Windows/macOS, running). Works on Windows (PowerShell), macOS and Linux.
 
 ```bash
 pnpm install
 cp .env.example .env                       # then fill JWT_ACCESS_SECRET, MFA_ENCRYPTION_KEY (see comments)
 cp .env packages/database/.env
 pnpm infra:up                              # Postgres 17, Redis 7, Mailpit
-pnpm db:generate && pnpm db:deploy && pnpm db:seed
-pnpm build
-pnpm dev                                   # api, worker, web, admin
+pnpm db:deploy && pnpm db:seed             # seed builds the packages it needs
+pnpm dev                                   # builds shared packages, then runs api, worker, web, admin
 ```
 
 | URL | What |
