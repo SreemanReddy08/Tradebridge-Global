@@ -6,7 +6,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "start": "node --enable-source-maps dist/main.js",
-    "dev": "tsc -p tsconfig.json && node --watch --env-file-if-exists=../../.env dist/main.js",
+    "dev": "tsc -p tsconfig.json && node --watch-path=./dist --env-file-if-exists=../../.env dist/main.js",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run"
   },
