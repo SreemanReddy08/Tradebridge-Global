@@ -22,3 +22,7 @@ next-env.d.ts
 packages/*/src/**/*.js
 packages/*/src/**/*.d.ts
 packages/*/src/**/*.js.map
+
+# local redis snapshots
+dump.rdb
+*.rdb
