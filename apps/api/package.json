@@ -37,7 +37,7 @@
     "@tradebridge/config": "workspace:*",
     "@types/cookie-parser": "^1.4.9",
     "@types/express": "^5.0.3",
-    "@types/node": "^24.0.0",
+    "@types/node": "^26.6.12",
     "@types/pg": "^8.23.1",
     "@types/supertest": "^6.0.3",
     "dotenv": "^17.4.2",
