@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.7
-FROM node:22-alpine AS base
+FROM node:26-alpine AS base
 RUN corepack enable && apk add --no-cache libc6-compat
 WORKDIR /repo
 
@@ -8,7 +8,7 @@ COPY . .
 RUN --mount=type=cache,id=pnpm,target=/root/.local/share/pnpm/store pnpm install --frozen-lockfile
 RUN pnpm --filter @tradebridge/api... build && pnpm deploy --filter @tradebridge/api --prod --legacy /out
 
-FROM node:22-alpine AS runtime
+FROM node:26-alpine AS runtime
 ENV NODE_ENV=production
 WORKDIR /app
 # Non-root, read-only friendly image.
