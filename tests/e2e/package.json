@@ -9,6 +9,6 @@
     "@playwright/test": "1.66.0",
     "@tradebridge/config": "workspace:*",
     "@types/node": "^24.0.0",
-    "typescript": "6.0.3"
+    "typescript": "7.1.2"
   }
 }
